@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ocean-top: #0B4F6C;
+  --ocean-mid: #073A54;
+  --ocean-bottom: #05283E;
+  --ocean-accent: #FBBF24;
+  --ray-opacity: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #020E1D;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+code, pre, kbd, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Submersible instrument panel — warm obsidian telemetry surface */
+.sub-panel {
+  position: relative;
+  background: rgba(11, 15, 25, 0.85);
+  border: 1px solid rgba(251, 191, 36, 0.20);
+  box-shadow:
+    0 20px 50px rgba(1, 8, 18, 0.50),
+    inset 0 1px 0 rgba(254, 243, 199, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.sub-panel-solid {
+  position: relative;
+  background: rgba(10, 14, 23, 0.95);
+  border: 1px solid rgba(245, 158, 11, 0.26);
+  box-shadow: 0 24px 64px rgba(0, 4, 12, 0.68);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #FBBF24;
+  outline-offset: 3px;
+}
+
+/* Surface meniscus shimmer */
+@keyframes meniscusWave {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-18px) translateY(2px);
+  }
+}
+
+.animate-meniscus {
+  animation: meniscusWave 9s ease-in-out infinite;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #010812;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-meniscus {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.low-fx *, .low-fx *::before, .low-fx *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+.low-fx .sub-panel {
+  backdrop-filter: none;
+  background: rgba(10, 14, 23, 0.95);
+}
