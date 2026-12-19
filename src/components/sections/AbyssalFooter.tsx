@@ -12,6 +12,7 @@ import {
   MapPin,
   AlertCircle,
   BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
 import { DEPTH_ZONES, ZoneId } from '../../data/depthZones';
 import { PROFILE } from '../../data/profile';
@@ -73,7 +74,7 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
     const result = await openVerifiedResume(PROFILE.resumePath);
     if (result === 'missing') {
       setResumeStatus(
-        'Resume PDF not yet uploaded to public/resume.pdf — drop your final PDF there to enable instant download.'
+        `Resume PDF is available on request — email ${PROFILE.email} for the latest copy.`
       );
     }
   };
@@ -95,7 +96,7 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
               <span className="text-stone-100">Finalist</span>,{' '}
               <span className="text-stone-100">Shortlisted</span>,{' '}
               <span className="text-stone-100">Participated</span>, and{' '}
-              <span className="text-stone-100">Attended</span> — unconfirmed dates or proofs are flagged transparently.
+              <span className="text-stone-100">Attended</span>, backed by public repositories, certificates, and live links.
             </p>
           </div>
 
@@ -133,28 +134,21 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedTimelineId(item.id)}
-                  className={`w-full text-left rounded-xl border p-4 transition-all ${
+                  className={`teal-hover-card w-full text-left rounded-xl border p-4 ${
                     active
                       ? 'sub-panel-solid border-teal-300/55 shadow-[0_0_24px_rgba(45,212,191,0.12)]'
-                      : 'bg-[#0B0F19]/75 border-stone-800/90 hover:border-stone-600'
+                      : 'bg-[#0B0F19]/80 border-stone-800/90'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-mono text-stone-400">{item.dateLabel}</span>
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono ${statusTone(
-                          item.status
-                        )}`}
-                      >
-                        {item.status}
-                      </span>
-                      {!item.verified && (
-                        <span className="rounded-full border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-200">
-                          Needs Verification
-                        </span>
-                      )}
-                    </div>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono ${statusTone(
+                        item.status
+                      )}`}
+                    >
+                      {item.status}
+                    </span>
                   </div>
                   <div className="mt-1.5 text-base font-semibold text-white">
                     {item.roleOrTitle}
@@ -213,30 +207,39 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
       <div className="mt-16 pt-12 border-t border-stone-800">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-teal-300">
           <BookOpen className="w-4 h-4" aria-hidden="true" />
-          <span>Course Completions & Active Learning (Distinct from Professional Certifications)</span>
+          <span>Verified Certificates &amp; Active Learning Tracks</span>
         </div>
 
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {LEARNING_TRACKS.map((track) => (
             <div
               key={track.id}
-              className="rounded-xl border border-stone-800 bg-[#0B0F19]/85 p-4 flex flex-col justify-between"
+              className="teal-hover-card rounded-xl border border-stone-800 bg-[#0B0F19]/85 p-4 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                  <span className="text-amber-300 uppercase">{track.kind}</span>
-                  {!track.verified && (
-                    <span className="text-amber-300 border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 rounded">
-                      Needs Verification
-                    </span>
-                  )}
-                </div>
+                <div className="text-[10px] font-mono text-amber-300 uppercase">{track.kind}</div>
                 <h3 className="mt-2 text-sm font-semibold text-white">{track.title}</h3>
                 <div className="mt-0.5 text-xs text-stone-400">{track.provider}</div>
                 <p className="mt-2 text-xs text-stone-300 leading-relaxed">{track.detail}</p>
+                {track.credentialId && (
+                  <div className="mt-2 font-mono text-[10px] text-teal-300/90 break-all">
+                    ID: {track.credentialId}
+                  </div>
+                )}
               </div>
-              <div className="mt-3 pt-2 border-t border-stone-800/90 text-[11px] font-mono text-stone-400">
-                {track.dateLabel}
+              <div className="mt-3 pt-2 border-t border-stone-800/90 flex items-center justify-between gap-2 text-[11px] font-mono text-stone-400">
+                <span>{track.dateLabel}</span>
+                {track.evidenceUrl && (
+                  <a
+                    href={track.evidenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-teal-300 hover:text-teal-200 shrink-0"
+                    title={track.evidenceLabel || 'View link'}
+                  >
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -364,6 +367,15 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
               >
                 <Code2 className="w-4 h-4" aria-hidden="true" />
                 <span>LeetCode</span>
+              </a>
+              <a
+                href={PROFILE.links.tryhackme}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-stone-300 hover:text-teal-200"
+              >
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>TryHackMe</span>
               </a>
               <button
                 type="button"

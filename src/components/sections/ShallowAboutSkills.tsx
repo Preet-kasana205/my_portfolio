@@ -53,7 +53,7 @@ export function ShallowAboutSkills({ onSelectProject }: ShallowAboutSkillsProps)
 
         <div className="lg:col-span-5 space-y-3">
           {PROFILE.focusPillars.map((pillar) => (
-            <div key={pillar.title} className="sub-panel rounded-xl p-4">
+            <div key={pillar.title} className="sub-panel teal-hover-card rounded-xl p-4">
               <h3 className="text-sm font-display font-semibold text-amber-200">{pillar.title}</h3>
               <p className="mt-1.5 text-sm text-stone-300 leading-relaxed">{pillar.detail}</p>
             </div>
@@ -216,7 +216,7 @@ export function ShallowAboutSkills({ onSelectProject }: ShallowAboutSkillsProps)
                       key={project.id}
                       type="button"
                       onClick={() => onSelectProject(project.slug)}
-                      className="w-full flex items-center justify-between gap-3 rounded-xl border border-amber-300/20 bg-stone-950/75 px-3.5 py-2.5 text-left hover:border-amber-300/50 hover:bg-stone-900/90 transition-colors group"
+                      className="teal-hover-card w-full flex items-center justify-between gap-3 rounded-xl border border-amber-300/20 bg-stone-950/75 px-3.5 py-2.5 text-left group"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">

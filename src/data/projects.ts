@@ -20,7 +20,6 @@ export interface ProjectItem {
   repoUrl?: string;
   liveUrl?: string;
   demoVideoUrl?: string;
-  privateRepo?: boolean;
   problem: string;
   solution: string;
   stack: string[];
@@ -367,20 +366,24 @@ export const PROJECTS: ProjectItem[] = [
     depthLabel: '490m · Environmental Node',
     title: 'Delhi Air Guardian',
     tagline:
-      'Python/FastAPI AQI advisory platform processing environmental datasets to generate threshold-based health alerts for Delhi.',
-    contextBadge: 'IBM SkillsBuild + 1M1B Virtual Internship',
-    statusBadge: 'PRIVATE REPO',
-    statusTone: 'private',
-    privateRepo: true,
+      'AI-powered Python/FastAPI air quality monitoring & health advisory assistant generating AQI-threshold alerts and forecasts for Delhi.',
+    contextBadge: 'IBM SkillsBuild + 1M1B Virtual Internship (May–Jun 2026)',
+    statusBadge: 'PUBLIC REPO',
+    statusTone: 'prototype',
+    repoUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
     problem:
       'Raw AQI numbers rarely translate into clear, threshold-driven health advisories for vulnerable groups during Delhi pollution spikes.',
     solution:
-      'Implemented a FastAPI backend ingesting environmental metrics and emitting actionable AQI-band health guidance.',
-    stack: ['Python', 'FastAPI', 'Environmental Datasets'],
+      'Implemented a FastAPI backend with SQLAlchemy, Alembic migrations, APScheduler jobs, and ML prediction endpoints emitting actionable AQI-band health guidance.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'APScheduler', 'ML AQI Predictions'],
     architectureNodes: [],
-    engineeringDecisions: ['Built threshold-based alert mapping over structured FastAPI endpoints.'],
-    limitations: ['Hosted in private GitHub repository (`delhi-air-guardian`); exact internship dates pending verification.'],
-    skillIds: ['python', 'fastapi'],
+    engineeringDecisions: [
+      'Built modular analytics, prediction, chat, and scheduled AQI fetching services over clean FastAPI routes.',
+    ],
+    limitations: [
+      'Backend analytics & prediction prototype built during the May–Jun 2026 1M1B + IBM SkillsBuild virtual internship; requires live station API credentials for deployment.',
+    ],
+    skillIds: ['python', 'fastapi', 'sqlalchemy', 'apscheduler'],
   },
   {
     id: 'voiceforge',
@@ -390,9 +393,9 @@ export const PROJECTS: ProjectItem[] = [
     depthLabel: '610m · Voice Sandbox',
     title: 'VoiceForge',
     tagline:
-      'Hackathon voice-agent studio pairing Gemini structured prompt generation with ElevenLabs conversational voices and local session history.',
-    contextBadge: 'Hackathon Prototype',
-    statusBadge: 'HACKATHON PROTOTYPE',
+      'Built for BuildArena Hackathon — voice-agent studio pairing Gemini structured prompt generation with ElevenLabs conversational voices and session history.',
+    contextBadge: 'BuildArena Hackathon Prototype',
+    statusBadge: 'BUILDARENA HACKATHON',
     statusTone: 'prototype',
     repoUrl: 'https://github.com/Preet-kasana205/voiceforge-ai',
     problem:

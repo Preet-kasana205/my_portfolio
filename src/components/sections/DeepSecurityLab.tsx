@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ShieldAlert, Radar, GlobeLock, CheckCircle2, AlertTriangle, RotateCcw } from 'lucide-react';
+import { ShieldAlert, Radar, GlobeLock, CheckCircle2, AlertTriangle, RotateCcw, ExternalLink } from 'lucide-react';
 import { DEPTH_ZONES } from '../../data/depthZones';
+import { TRYHACKME_PROFILE } from '../../data/engineeringLab';
 import {
   SENTINELPY_PIPELINE,
   STEP_UP_THRESHOLD,
@@ -50,8 +51,19 @@ export function DeepSecurityLab() {
     <ZoneSection zone={DEEP_ZONE}>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-950/60 px-3 py-1 text-[11px] font-mono text-emerald-200 mb-3">
-            <span>ACTIVE LEARNING & SECURITY PROJECT ENGINEERING · NOT PROFESSIONAL SOC EMPLOYMENT</span>
+          <div className="inline-flex flex-wrap items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-950/60 px-3 py-1 text-[11px] font-mono text-emerald-200">
+              ACTIVE LEARNING &amp; SECURITY PROJECT ENGINEERING · NOT PROFESSIONAL SOC EMPLOYMENT
+            </span>
+            <a
+              href={TRYHACKME_PROFILE.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="teal-hover-card inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-[#0B0F19]/85 px-3 py-1 text-[11px] font-mono text-teal-200"
+            >
+              <span>TryHackMe: {TRYHACKME_PROFILE.roomsCompleted} rooms</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
           </div>
           <h2 id="deep-heading" className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Cybersecurity Deep Dive
@@ -149,10 +161,10 @@ export function DeepSecurityLab() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleSignal(sig.id)}
-                    className={`w-full rounded-xl border p-3.5 text-left transition-all ${
+                    className={`teal-hover-card w-full rounded-xl border p-3.5 text-left ${
                       active
                         ? 'bg-amber-500/12 border-amber-300/50'
-                        : 'bg-stone-950/70 border-stone-800 hover:border-stone-600'
+                        : 'bg-stone-950/70 border-stone-800'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -299,10 +311,10 @@ export function DeepSecurityLab() {
                   key={stage.step}
                   type="button"
                   onClick={() => setSentinelStageIndex(idx)}
-                  className={`rounded-xl border p-4 text-left transition-all ${
+                  className={`teal-hover-card rounded-xl border p-4 text-left ${
                     active
                       ? 'bg-emerald-500/12 border-emerald-400/50 text-white'
-                      : 'bg-stone-950/70 border-stone-800 text-stone-300 hover:border-stone-600'
+                      : 'bg-stone-950/70 border-stone-800 text-stone-300'
                   }`}
                 >
                   <div className="text-[11px] font-mono text-emerald-300">STEP {stage.step}</div>
@@ -350,10 +362,10 @@ export function DeepSecurityLab() {
                     key={mod.id}
                     type="button"
                     onClick={() => setSelectedReconId(mod.id)}
-                    className={`rounded-xl border px-3.5 py-2.5 text-left transition-colors flex items-center justify-between gap-2 ${
+                    className={`teal-hover-card rounded-xl border px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${
                       active
                         ? 'bg-orange-500/15 border-orange-400/50 text-white'
-                        : 'bg-stone-950/70 border-stone-800 text-stone-300 hover:border-stone-600'
+                        : 'bg-stone-950/70 border-stone-800 text-stone-300'
                     }`}
                   >
                     <div className="min-w-0">

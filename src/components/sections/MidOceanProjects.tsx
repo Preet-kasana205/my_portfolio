@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Github,
   PlayCircle,
-  Lock,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
@@ -112,7 +111,7 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
                     alignRight ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-6 lg:col-start-1'
                   }
                 >
-                  <article className="sub-panel rounded-2xl p-6 sm:p-7 hover:border-amber-300/45 transition-all group">
+                  <article className="sub-panel teal-hover-card rounded-2xl p-6 sm:p-7 group">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-mono text-amber-300">
                         {project.stationCode} · {project.depthLabel}
@@ -234,7 +233,7 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
               <article
                 key={project.id}
                 id={`project-${project.slug}`}
-                className="sub-panel rounded-xl p-5 flex flex-col justify-between hover:border-amber-300/45 transition-colors"
+                className="sub-panel teal-hover-card rounded-xl p-5 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -277,12 +276,6 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
                   </button>
 
                   <div className="flex items-center gap-3">
-                    {project.privateRepo && (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-rose-300">
-                        <Lock className="w-3 h-3" aria-hidden="true" />
-                        <span>Private</span>
-                      </span>
-                    )}
                     {project.repoUrl && (
                       <a
                         href={project.repoUrl}

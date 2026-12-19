@@ -1,5 +1,5 @@
 import { DEPTH_ZONES, ZoneId } from '../../data/depthZones';
-import { LEETCODE_SNAPSHOT, VERIFIED_GITHUB_FALLBACK } from '../../data/engineeringLab';
+import { LEETCODE_SNAPSHOT, TRYHACKME_PROFILE, VERIFIED_GITHUB_FALLBACK } from '../../data/engineeringLab';
 import { PROFILE } from '../../data/profile';
 import { PROJECTS } from '../../data/projects';
 import { calculateUebaRisk, UEBA_SCENARIO_SIGNALS } from '../../data/securityLab';
@@ -159,6 +159,10 @@ export function executeCommand(rawInput: string, context: CommandContext): Comma
           },
           { kind: 'info', text: '  2. SentinelPy (priyansh019/network-scanner): FastAPI + JWT + slowapi (5/min) + poller.py' },
           { kind: 'info', text: '  3. WebRecon (webrecon): ThreadPoolExecutor WHOIS, DNS, SSL/TLS, HTTP header risk analyzer' },
+          {
+            kind: 'success',
+            text: `  TryHackMe: ${TRYHACKME_PROFILE.roomsCompleted} rooms · ${TRYHACKME_PROFILE.profileUrl}`,
+          },
         ],
       };
     }
@@ -202,9 +206,10 @@ export function executeCommand(rawInput: string, context: CommandContext): Comma
           { kind: 'success', text: `  Email    : ${PROFILE.email}` },
           { kind: 'info', text: `  Location : ${PROFILE.location}` },
           { kind: 'info', text: `  GitHub   : ${PROFILE.links.github}` },
-          { kind: 'info', text: `  LinkedIn : ${PROFILE.links.linkedin}` },
-          { kind: 'info', text: `  LeetCode : ${PROFILE.links.leetcode}` },
-          { kind: 'warn', text: `  Resume   : ${PROFILE.resumePath} (place PDF in public/resume.pdf)` },
+          { kind: 'info', text: `  LinkedIn  : ${PROFILE.links.linkedin}` },
+          { kind: 'info', text: `  LeetCode  : ${PROFILE.links.leetcode}` },
+          { kind: 'info', text: `  TryHackMe : ${PROFILE.links.tryhackme}` },
+          { kind: 'warn', text: `  Resume    : ${PROFILE.resumePath} (or request via ${PROFILE.email})` },
         ],
       };
 

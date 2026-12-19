@@ -7,7 +7,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Cpu,
-  Lock,
 } from 'lucide-react';
 import { ProjectItem } from '../../data/projects';
 
@@ -93,12 +92,6 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
               <span>Source Repository</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
             </a>
-          )}
-          {project.privateRepo && (
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-stone-600/50 bg-stone-900/70 px-3.5 py-2 text-xs text-stone-300">
-              <Lock className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
-              <span>Private GitHub Repository</span>
-            </span>
           )}
           {project.liveUrl && (
             <a

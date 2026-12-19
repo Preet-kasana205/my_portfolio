@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { ZoneId } from '../../data/depthZones';
+import { useLeetCodeStats } from '../../hooks/useLeetCodeStats';
 import { openVerifiedResume } from '../../utils/resumeAction';
 
 interface SurfaceHeroProps {
@@ -29,6 +30,7 @@ export function SurfaceHero({
 }: SurfaceHeroProps) {
   const [resumeNote, setResumeNote] = useState<string | null>(null);
   const [checkingResume, setCheckingResume] = useState(false);
+  const { stats: leetcode } = useLeetCodeStats();
 
   const handleResumeClick = async () => {
     setCheckingResume(true);
@@ -37,10 +39,19 @@ export function SurfaceHero({
     setCheckingResume(false);
     if (result === 'missing') {
       setResumeNote(
-        'Resume PDF is being updated — place your final file at public/resume.pdf to activate instant download, or email kasanapreet123@gmail.com.'
+        `Resume PDF is currently available on request — please email ${PROFILE.email} for the latest copy.`
       );
     }
   };
+
+  const telemetryItems = PROFILE.surfaceTelemetry.map((item) =>
+    item.label === 'LeetCode'
+      ? {
+          ...item,
+          value: `${leetcode.totalSolved} solved · Rank ${leetcode.rank.toLocaleString('en-US')}`,
+        }
+      : item
+  );
 
   return (
     <section
@@ -165,24 +176,24 @@ export function SurfaceHero({
       {/* Verified surface telemetry strip */}
       <div className="mx-auto w-full max-w-6xl mt-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {PROFILE.surfaceTelemetry.map((item) => (
+          {telemetryItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="sub-panel rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 hover:border-amber-300/45 transition-colors group"
+              className="sub-panel teal-hover-card rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 group"
             >
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
                   {item.label}
                 </div>
-                <div className="mt-0.5 text-sm font-medium text-stone-100 group-hover:text-amber-200 transition-colors">
+                <div className="mt-0.5 text-sm font-medium text-stone-100 group-hover:text-teal-200 transition-colors">
                   {item.value}
                 </div>
               </div>
               <ExternalLink
-                className="w-4 h-4 text-stone-400 group-hover:text-amber-300 transition-colors shrink-0"
+                className="w-4 h-4 text-stone-400 group-hover:text-teal-300 transition-colors shrink-0"
                 aria-hidden="true"
               />
             </a>

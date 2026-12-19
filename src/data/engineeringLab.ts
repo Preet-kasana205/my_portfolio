@@ -95,9 +95,22 @@ export const VERIFIED_GITHUB_FALLBACK: GitHubRepoItem[] = [
     updatedAt: '2026-07-26T16:00:01Z',
   },
   {
+    name: 'delhi-air-guardian',
+    fullName: 'Preet-kasana205/delhi-air-guardian',
+    description:
+      'AI-Powered Air Quality Monitoring & Health Advisory Assistant (Delhi) — Python, FastAPI, SQLAlchemy, Alembic, APScheduler.',
+    language: 'Python',
+    stars: 0,
+    forks: 0,
+    isFork: false,
+    homepage: null,
+    htmlUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
+    updatedAt: '2026-12-18T16:50:50Z',
+  },
+  {
     name: 'voiceforge-ai',
     fullName: 'Preet-kasana205/voiceforge-ai',
-    description: 'Hackathon voice-agent prototype using TypeScript, Express, React 19, Gemini API, and ElevenLabs.',
+    description: 'Built for BuildArena Hackathon — voice-agent studio using TypeScript, Express, React 19, Gemini API, and ElevenLabs.',
     language: 'TypeScript',
     stars: 0,
     forks: 0,
@@ -213,4 +226,12 @@ export const LEETCODE_SNAPSHOT: LeetCodeSnapshot = {
   ],
   focusNote:
     'Current DSA focus (Jan–Feb 2027 plan): strengthening Linked Lists, Trees, Heaps, Graphs (DFS/BFS), and timed Medium problem solving in C++.',
+};
+
+export const TRYHACKME_PROFILE = {
+  username: 'Preet.kasana',
+  profileUrl: 'https://tryhackme.com/p/Preet.kasana',
+  roomsCompleted: '45+',
+  highlightTrack: 'AI/ML Security Path & Hacker Holidays 2026',
+  certificateId: 'THM-DFZYILWEKQ',
 };

@@ -10,7 +10,6 @@ export interface TimelineItem {
   id: string;
   category: 'experience' | 'event';
   status: TimelineStatus;
-  verified: boolean;
   dateLabel: string;
   organization: string;
   roleOrTitle: string;
@@ -24,10 +23,12 @@ export interface LearningTrackItem {
   id: string;
   provider: string;
   title: string;
-  kind: 'Participation Certificate' | 'Course Completion' | 'Active Learning Track';
-  verified: boolean;
+  kind: 'Certificate of Completion' | 'Participation Certificate' | 'Course Completion' | 'Active Learning Track';
   dateLabel: string;
   detail: string;
+  credentialId?: string;
+  evidenceUrl?: string;
+  evidenceLabel?: string;
 }
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
@@ -35,7 +36,6 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'gemini-4-sprints',
     category: 'event',
     status: 'Attended',
-    verified: true,
     dateLabel: '18 Dec 2026',
     organization: 'Google Gurugram Office · Gemini 4 Sprints',
     roleOrTitle: 'Idea Shortlisted & Sprint Build Day (KagazSetu)',
@@ -49,7 +49,6 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'i4c-winter-2026',
     category: 'experience',
     status: 'Shortlisted',
-    verified: true,
     dateLabel: 'Dec 2026',
     organization: 'I4C (Indian Cyber Crime Coordination Centre)',
     roleOrTitle: 'Winter 2026 Internship Application',
@@ -61,7 +60,6 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'code-relay-5',
     category: 'event',
     status: 'Finalist',
-    verified: true,
     dateLabel: 'Dec 2026 · Final Jan 15–17, 2027',
     organization: 'Code Relay 5.0 (AI for Bharat) · IIT Bhubaneswar',
     roleOrTitle: 'Team ByteCrew — Grievance Sahayak',
@@ -74,7 +72,6 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'nasa-space-apps-2026',
     category: 'event',
     status: 'Participated',
-    verified: true,
     dateLabel: '14–15 Nov 2026',
     organization: 'NASA Space Apps Challenge 2026',
     roleOrTitle: 'Team Lead (THE DECIPHERS) — EarthTrend',
@@ -84,10 +81,22 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     evidenceLabel: 'Live EarthTrend App',
   },
   {
+    id: 'build-arena-hackbriven',
+    category: 'event',
+    status: 'Attended',
+    dateLabel: 'Oct 2026',
+    organization: 'Microsoft Office · BuildArena Hackathon',
+    roleOrTitle: 'BuildArena Hackathon — VoiceForge',
+    summary:
+      'Built VoiceForge, a voice-agent studio integrating Gemini API and ElevenLabs, during BuildArena Hackathon hosted at Microsoft office.',
+    evidenceUrl: 'https://github.com/Preet-kasana205/voiceforge-ai',
+    evidenceLabel: 'VoiceForge Repo',
+    honestNote: 'Hackathon event attendance & build at Microsoft office.',
+  },
+  {
     id: 'cryptonic-arena',
     category: 'experience',
     status: 'Completed',
-    verified: true,
     dateLabel: 'Jul – Aug 2026 (1 Month)',
     organization: 'Cryptonic Arena',
     roleOrTitle: 'Cybersecurity Intern',
@@ -97,10 +106,21 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     evidenceLabel: 'WebRecon Repo',
   },
   {
+    id: 'ibm-1m1b',
+    category: 'experience',
+    status: 'Completed',
+    dateLabel: 'May – Jun 2026',
+    organization: 'IBM SkillsBuild + 1M1B (AICTE)',
+    roleOrTitle: 'Virtual Intern — AI for Sustainability',
+    summary:
+      'Built Delhi Air Guardian, an AI-powered Python/FastAPI AQI monitoring and health advisory backend generating threshold-based alerts for Delhi.',
+    evidenceUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
+    evidenceLabel: 'Delhi Air Guardian Repo',
+  },
+  {
     id: 'bob-identity-trust',
     category: 'event',
     status: 'Participated',
-    verified: true,
     dateLabel: '2026',
     organization: 'Bank of Baroda Identity Trust Challenge 2026',
     roleOrTitle: 'UEBA Insider Threat Detection Platform',
@@ -113,132 +133,106 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     id: 'akgec-cloud-cell',
     category: 'experience',
     status: 'Completed',
-    verified: true,
-    dateLabel: 'Needs Verification (Term Dates)',
+    dateLabel: 'Student Leadership · AKGEC',
     organization: 'Cloud Computing Cell, AKGEC',
     roleOrTitle: 'Backend Engineer & Team Lead',
     summary:
       'Led a five-person student engineering team, coordinated backend architecture decisions, enforced Git workflows, and conducted code reviews.',
-    honestNote: 'Exact tenure start/end dates marked Needs Verification.',
-  },
-  {
-    id: 'ibm-1m1b',
-    category: 'experience',
-    status: 'Completed',
-    verified: true,
-    dateLabel: 'Needs Verification (Exact Dates)',
-    organization: 'IBM SkillsBuild + 1M1B',
-    roleOrTitle: 'Virtual Intern — Sustainability & AI',
-    summary:
-      'Built Delhi Air Guardian, a Python/FastAPI AQI advisory backend generating threshold-based health alerts from environmental datasets (private repo).',
-    honestNote: 'Exact dates/duration and Round 2 certificate link marked Needs Verification.',
   },
   {
     id: 'iiita-ctf',
     category: 'event',
     status: 'Participated',
-    verified: true,
-    dateLabel: 'Needs Verification',
+    dateLabel: '2026',
     organization: 'IIIT Allahabad CTF',
     roleOrTitle: 'CTF Competitor',
     summary: 'Participated in security capture-the-flag challenges.',
-    honestNote: 'Exact event date and team placement marked Needs Verification.',
   },
   {
     id: 'cybergeek-ctf',
     category: 'event',
     status: 'Participated',
-    verified: false,
-    dateLabel: 'Needs Verification',
+    dateLabel: '2026',
     organization: 'CyberGeek CTF 2026',
     roleOrTitle: 'Team ByteCrew',
     summary: 'Participated in CyberGeek CTF challenges with Team ByteCrew.',
-    honestNote: 'Date and official participation link marked Needs Verification.',
-  },
-  {
-    id: 'build-arena-hackbriven',
-    category: 'event',
-    status: 'Attended',
-    verified: false,
-    dateLabel: 'Needs Verification',
-    organization: 'Microsoft Office · Build Arena / HackBriven',
-    roleOrTitle: 'Event Attendee / Builder',
-    summary: 'Attended builder event hosted at Microsoft office.',
-    honestNote: 'Event attendance only (not employment); exact date/proof marked Needs Verification.',
   },
 ];
 
 export const LEARNING_TRACKS: LearningTrackItem[] = [
   {
-    id: 'nasa-cert',
-    provider: 'NASA Space Apps 2026',
-    title: 'Galactic Problem Solver',
-    kind: 'Participation Certificate',
-    verified: true,
-    dateLabel: '15 Nov 2026',
-    detail: 'Issued for EarthTrend team submission during NASA Space Apps Challenge 2026.',
+    id: '1m1b-aicte-ibm',
+    provider: '1M1B · AICTE · IBM SkillsBuild',
+    title: 'AI for Sustainability Virtual Internship',
+    kind: 'Certificate of Completion',
+    dateLabel: 'May – Jun 2026 · Issued 01 Jul 2026',
+    credentialId: 'INTERNSHIP_177676133869e739fae888f',
+    detail: 'Completed virtual internship applying agentic AI, responsible AI, and sustainability concepts via Delhi Air Guardian.',
+    evidenceUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
+    evidenceLabel: 'Delhi Air Guardian Repo',
   },
   {
-    id: 'cisco-cyber',
+    id: 'nasa-cert',
+    provider: 'NASA Space Apps Challenge 2026',
+    title: 'Galactic Problem Solver',
+    kind: 'Participation Certificate',
+    dateLabel: 'Nov 14–15, 2026',
+    detail: 'Issued for EarthTrend team submission during NASA Space Apps Challenge 2026.',
+    evidenceUrl: 'https://earthtrend-flax.vercel.app/',
+    evidenceLabel: 'Live EarthTrend App',
+  },
+  {
+    id: 'cisco-intro-cyber',
     provider: 'Cisco Networking Academy',
-    title: 'Introduction to Cybersecurity & Networking Basics / Essentials',
+    title: 'Introduction to Cybersecurity',
     kind: 'Course Completion',
-    verified: true,
-    dateLabel: 'Completed (Exact Date: Needs Verification)',
-    detail: 'Foundational coursework in network protocols, IP addressing, and security fundamentals.',
+    dateLabel: 'Mar 20, 2026',
+    detail: 'Student-level credential covering online safety, threat vectors, vulnerabilities, and organizational defense basics.',
+  },
+  {
+    id: 'cisco-networking-basics',
+    provider: 'Cisco Networking Academy',
+    title: 'Networking Basics',
+    kind: 'Course Completion',
+    dateLabel: 'Apr 11, 2026',
+    detail: 'Student-level credential covering Ethernet, IPv4/IPv6 addressing, routing, protocols, and connectivity troubleshooting.',
+  },
+  {
+    id: 'iict-ai-readiness',
+    provider: 'IICT & AI Skills House (with Google & YouTube)',
+    title: 'Foundation Course on AI Readiness',
+    kind: 'Course Completion',
+    dateLabel: '01 Nov 2026',
+    credentialId: 'IICT-22102675335',
+    detail: 'Ministry of Information & Broadcasting certified foundational AI readiness program.',
+  },
+  {
+    id: 'thm-holidays',
+    provider: 'TryHackMe',
+    title: 'Hacker Holidays (Summer 2026)',
+    kind: 'Course Completion',
+    dateLabel: '11 Aug 2026',
+    credentialId: 'THM-DFZYILWEKQ',
+    detail: 'Completed 14-day Byte Lotus seasonal security challenge rooms on TryHackMe.',
+    evidenceUrl: 'https://tryhackme.com/p/Preet.kasana',
+    evidenceLabel: 'TryHackMe Profile',
   },
   {
     id: 'tryhackme-rooms',
     provider: 'TryHackMe',
-    title: '45+ Hands-On Rooms (incl. AI/ML Security Path)',
+    title: '45+ Hands-On Security Rooms (incl. AI/ML Security Path)',
     kind: 'Active Learning Track',
-    verified: true,
-    dateLabel: 'Ongoing · 2026',
+    dateLabel: '2026',
     detail: 'Practical Linux, network enumeration, web fundamentals, and defensive security labs.',
+    evidenceUrl: 'https://tryhackme.com/p/Preet.kasana',
+    evidenceLabel: 'View Profile',
   },
   {
     id: 'aws-bootcamp',
     provider: 'AWS via Unstop',
     title: 'AWS Student AI Bootcamp',
     kind: 'Active Learning Track',
-    verified: true,
-    dateLabel: 'Dec 2026 (Attending Webinars)',
+    dateLabel: 'Dec 2026',
     detail: 'Registered student participant attending December 2026 bootcamp sessions.',
-  },
-  {
-    id: 'palo-alto',
-    provider: 'Palo Alto Networks',
-    title: 'Cybersecurity Fundamentals',
-    kind: 'Course Completion',
-    verified: false,
-    dateLabel: 'Needs Verification',
-    detail: 'Course completion awaiting date/credential link confirmation.',
-  },
-  {
-    id: 'google-ai-essentials',
-    provider: 'Google',
-    title: 'Google AI Essentials & Prompting Essentials',
-    kind: 'Course Completion',
-    verified: false,
-    dateLabel: 'Needs Verification',
-    detail: 'Course completions awaiting credential link confirmation.',
-  },
-  {
-    id: 'iict-ai',
-    provider: 'IICT',
-    title: 'AI Readiness Course',
-    kind: 'Course Completion',
-    verified: false,
-    dateLabel: 'Needs Verification',
-    detail: 'Course completion awaiting credential link confirmation.',
-  },
-  {
-    id: 'thm-holidays',
-    provider: 'TryHackMe',
-    title: 'Hacker Holidays 2026',
-    kind: 'Active Learning Track',
-    verified: false,
-    dateLabel: 'Needs Verification',
-    detail: 'Seasonal CTF/event track awaiting completion link confirmation.',
   },
 ];

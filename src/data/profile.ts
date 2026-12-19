@@ -17,6 +17,7 @@ export interface ProfileData {
     github: string;
     linkedin: string;
     leetcode: string;
+    tryhackme: string;
   };
   aboutParagraphs: string[];
   focusPillars: {
@@ -50,6 +51,7 @@ export const PROFILE: ProfileData = {
     github: 'https://github.com/Preet-kasana205',
     linkedin: 'https://www.linkedin.com/in/preet-kasana-3729a0223/',
     leetcode: 'https://leetcode.com/u/Preet_kasana1/',
+    tryhackme: 'https://tryhackme.com/p/Preet.kasana',
   },
   aboutParagraphs: [
     'I am a 3rd-year Electronics & Communication Engineering undergraduate at AKGEC focused on building reliable backend services, structured APIs, and security-aware tooling.',
@@ -76,7 +78,7 @@ export const PROFILE: ProfileData = {
   surfaceTelemetry: [
     {
       label: 'GitHub',
-      value: '21+ public repos',
+      value: '22+ public repos',
       href: 'https://github.com/Preet-kasana205',
     },
     {
