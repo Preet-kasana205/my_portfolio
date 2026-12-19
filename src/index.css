@@ -12,6 +12,8 @@
   --ocean-bottom: #05283E;
   --ocean-accent: #FBBF24;
   --ray-opacity: 1;
+  --accent: #2DD4BF;
+  --accent-rgb: 45, 212, 191;
 }
 
 html {
@@ -55,22 +57,129 @@ code, pre, kbd, .font-mono {
   box-shadow: 0 24px 64px rgba(0, 4, 12, 0.68);
 }
 
-/* Underwater bioluminescent teal hover state */
-.teal-hover-card {
+/* Unified per-card dynamic hover accent system (--accent / --accent-rgb) */
+.teal-hover-card,
+.accent-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   transition:
     border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.teal-hover-card:hover,
-.teal-hover-card:focus-within {
-  border-color: rgba(45, 212, 191, 0.62) !important;
+.teal-hover-card::before,
+.accent-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    380px circle at 92% 6%,
+    rgba(var(--accent-rgb, 45, 212, 191), 0.14),
+    transparent 62%
+  );
+}
+
+.accent-title,
+.accent-badge,
+.accent-icon {
+  transition:
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teal-hover-card:focus-within,
+.accent-card:focus-within {
+  border-color: rgba(var(--accent-rgb, 45, 212, 191), 0.55) !important;
   box-shadow:
-    0 20px 48px rgba(1, 8, 18, 0.62),
-    0 0 28px rgba(20, 184, 166, 0.28),
-    inset 0 1px 0 rgba(94, 234, 212, 0.26);
-  transform: translateY(-2px);
+    0 20px 44px rgba(1, 8, 18, 0.56),
+    0 0 22px rgba(var(--accent-rgb, 45, 212, 191), 0.22),
+    inset 0 1px 0 rgba(var(--accent-rgb, 45, 212, 191), 0.26);
+}
+
+/* Per-section subtle ambient header/border accent shift */
+.accent-section-pill,
+.accent-section-dot,
+.accent-section-line {
+  transition:
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accent-section-pill {
+  border-color: rgba(var(--accent-rgb, 45, 212, 191), 0.28);
+}
+
+.accent-section-dot {
+  background-color: var(--accent, #2DD4BF);
+}
+
+.accent-section-line {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent-rgb, 45, 212, 191), 0.38) 0%,
+    rgba(var(--accent-rgb, 45, 212, 191), 0.08) 55%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+/* Avoid sticky hover states on touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .teal-hover-card:hover,
+  .accent-card:hover {
+    border-color: rgba(var(--accent-rgb, 45, 212, 191), 0.65) !important;
+    box-shadow:
+      0 20px 48px rgba(1, 8, 18, 0.62),
+      0 0 28px rgba(var(--accent-rgb, 45, 212, 191), 0.28),
+      inset 0 1px 0 rgba(var(--accent-rgb, 45, 212, 191), 0.32);
+    transform: translateY(-2px) scale(1.005);
+  }
+
+  .teal-hover-card:hover::before,
+  .accent-card:hover::before {
+    opacity: 1;
+  }
+
+  .teal-hover-card:hover .accent-title,
+  .accent-card:hover .accent-title {
+    color: var(--accent, #2DD4BF);
+  }
+
+  .teal-hover-card:hover .accent-badge,
+  .accent-card:hover .accent-badge {
+    border-color: rgba(var(--accent-rgb, 45, 212, 191), 0.65);
+    color: var(--accent, #2DD4BF);
+    background-color: rgba(var(--accent-rgb, 45, 212, 191), 0.16);
+  }
+
+  .teal-hover-card:hover .accent-icon,
+  .accent-card:hover .accent-icon {
+    color: var(--accent, #2DD4BF);
+  }
+
+  .accent-section:hover .accent-section-pill {
+    border-color: rgba(var(--accent-rgb, 45, 212, 191), 0.56);
+    box-shadow: 0 0 16px rgba(var(--accent-rgb, 45, 212, 191), 0.18);
+  }
+
+  .accent-section:hover .accent-section-dot {
+    box-shadow: 0 0 10px rgba(var(--accent-rgb, 45, 212, 191), 0.72);
+  }
+
+  .accent-section:hover .accent-section-line {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(var(--accent-rgb, 45, 212, 191), 0.45);
+  }
 }
 
 /* Accessible focus ring */
@@ -121,7 +230,9 @@ code, pre, kbd, .font-mono {
   }
 
   .teal-hover-card:hover,
-  .teal-hover-card:focus-within {
+  .accent-card:hover,
+  .teal-hover-card:focus-within,
+  .accent-card:focus-within {
     transform: none !important;
   }
 
@@ -132,7 +243,9 @@ code, pre, kbd, .font-mono {
 }
 
 .low-fx .teal-hover-card:hover,
-.low-fx .teal-hover-card:focus-within {
+.low-fx .accent-card:hover,
+.low-fx .teal-hover-card:focus-within,
+.low-fx .accent-card:focus-within {
   transform: none !important;
 }
 

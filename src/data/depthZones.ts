@@ -11,6 +11,7 @@ export interface DepthZone {
   rgbMid: [number, number, number];
   rgbBottom: [number, number, number];
   accentHex: string;
+  accentRgb: string;
   description: string;
 }
 
@@ -26,6 +27,7 @@ export const DEPTH_ZONES: DepthZone[] = [
     rgbMid: [7, 58, 84],
     rgbBottom: [5, 40, 62],
     accentHex: '#FBBF24',
+    accentRgb: '251, 191, 36',
     description: 'Surface entry, engineering identity, and primary navigation telemetry.',
   },
   {
@@ -38,7 +40,8 @@ export const DEPTH_ZONES: DepthZone[] = [
     rgbTop: [6, 53, 76],
     rgbMid: [4, 39, 61],
     rgbBottom: [3, 28, 48],
-    accentHex: '#34D399',
+    accentHex: '#2DD4BF',
+    accentRgb: '45, 212, 191',
     description: 'Engineering foundation and skill-to-project ecosystem.',
   },
   {
@@ -52,6 +55,7 @@ export const DEPTH_ZONES: DepthZone[] = [
     rgbMid: [3, 20, 40],
     rgbBottom: [2, 15, 31],
     accentHex: '#FB923C',
+    accentRgb: '251, 146, 60',
     description: 'Underwater research stations and secondary field expeditions.',
   },
   {
@@ -64,7 +68,8 @@ export const DEPTH_ZONES: DepthZone[] = [
     rgbTop: [2, 14, 29],
     rgbMid: [1, 8, 18],
     rgbBottom: [1, 5, 13],
-    accentHex: '#10B981',
+    accentHex: '#34D399',
+    accentRgb: '52, 211, 153',
     description: 'Cybersecurity lab, GitHub & LeetCode telemetry, and command terminal.',
   },
   {
@@ -78,6 +83,7 @@ export const DEPTH_ZONES: DepthZone[] = [
     rgbMid: [2, 7, 16],
     rgbBottom: [1, 4, 9],
     accentHex: '#2DD4BF',
+    accentRgb: '45, 212, 191',
     description: 'Experience timeline, learning tracks, resume, and contact station.',
   },
 ];

@@ -19,6 +19,7 @@ import { PROFILE } from '../../data/profile';
 import { LEARNING_TRACKS, TIMELINE_ITEMS, TimelineStatus } from '../../data/timeline';
 import { openVerifiedResume } from '../../utils/resumeAction';
 import { ZoneSection } from '../layout/ZoneSection';
+import { accentStyle } from '../../utils/accentStyle';
 
 interface AbyssalFooterProps {
   onJumpToZone: (id: ZoneId) => void;
@@ -134,7 +135,9 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedTimelineId(item.id)}
-                  className={`teal-hover-card w-full text-left rounded-xl border p-4 ${
+                  style={accentStyle(item.accentColor, item.accentRgb)}
+                  data-accent={item.accentColor}
+                  className={`accent-card w-full text-left rounded-xl border p-4 ${
                     active
                       ? 'sub-panel-solid border-teal-300/55 shadow-[0_0_24px_rgba(45,212,191,0.12)]'
                       : 'bg-[#0B0F19]/80 border-stone-800/90'
@@ -143,14 +146,14 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-mono text-stone-400">{item.dateLabel}</span>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono ${statusTone(
+                      className={`accent-badge rounded-full border px-2.5 py-0.5 text-[10px] font-mono ${statusTone(
                         item.status
                       )}`}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <div className="mt-1.5 text-base font-semibold text-white">
+                  <div className="accent-title mt-1.5 text-base font-semibold text-white">
                     {item.roleOrTitle}
                   </div>
                   <div className="text-xs text-teal-200/85">{item.organization}</div>
@@ -214,11 +217,17 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
           {LEARNING_TRACKS.map((track) => (
             <div
               key={track.id}
-              className="teal-hover-card rounded-xl border border-stone-800 bg-[#0B0F19]/85 p-4 flex flex-col justify-between"
+              style={accentStyle(track.accentColor, track.accentRgb)}
+              data-accent={track.accentColor}
+              className="accent-card rounded-xl border border-stone-800 bg-[#0B0F19]/85 p-4 flex flex-col justify-between"
             >
               <div>
-                <div className="text-[10px] font-mono text-amber-300 uppercase">{track.kind}</div>
-                <h3 className="mt-2 text-sm font-semibold text-white">{track.title}</h3>
+                <div className="accent-badge inline-block rounded px-1.5 py-0.5 border border-transparent text-[10px] font-mono text-amber-300 uppercase">
+                  {track.kind}
+                </div>
+                <h3 className="accent-title mt-2 text-sm font-semibold text-white">
+                  {track.title}
+                </h3>
                 <div className="mt-0.5 text-xs text-stone-400">{track.provider}</div>
                 <p className="mt-2 text-xs text-stone-300 leading-relaxed">{track.detail}</p>
                 {track.credentialId && (
@@ -234,7 +243,7 @@ export function AbyssalFooter({ onJumpToZone }: AbyssalFooterProps) {
                     href={track.evidenceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-teal-300 hover:text-teal-200 shrink-0"
+                    className="accent-icon inline-flex items-center gap-1 text-teal-300 shrink-0"
                     title={track.evidenceLabel || 'View link'}
                   >
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />

@@ -14,6 +14,7 @@ import { PROFILE } from '../../data/profile';
 import { ZoneId } from '../../data/depthZones';
 import { useLeetCodeStats } from '../../hooks/useLeetCodeStats';
 import { openVerifiedResume } from '../../utils/resumeAction';
+import { accentStyle } from '../../utils/accentStyle';
 
 interface SurfaceHeroProps {
   lowFx: boolean;
@@ -57,7 +58,8 @@ export function SurfaceHero({
     <section
       id="surface"
       aria-labelledby="surface-heading"
-      className="relative z-10 min-h-[92vh] flex flex-col justify-between pt-28 md:pt-36 pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      style={accentStyle('#FBBF24', '251, 191, 36')}
+      className="accent-section relative z-10 min-h-[92vh] flex flex-col justify-between pt-28 md:pt-36 pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Animated ocean surface meniscus */}
       <div aria-hidden="true" className="pointer-events-none absolute top-0 inset-x-0 h-20 overflow-hidden opacity-45">
@@ -182,18 +184,20 @@ export function SurfaceHero({
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="sub-panel teal-hover-card rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 group"
+              style={accentStyle(item.accentColor, item.accentRgb)}
+              data-accent={item.accentColor}
+              className="sub-panel accent-card rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 group"
             >
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
                   {item.label}
                 </div>
-                <div className="mt-0.5 text-sm font-medium text-stone-100 group-hover:text-teal-200 transition-colors">
+                <div className="accent-title mt-0.5 text-sm font-medium text-stone-100">
                   {item.value}
                 </div>
               </div>
               <ExternalLink
-                className="w-4 h-4 text-stone-400 group-hover:text-teal-300 transition-colors shrink-0"
+                className="accent-icon w-4 h-4 text-stone-400 shrink-0"
                 aria-hidden="true"
               />
             </a>

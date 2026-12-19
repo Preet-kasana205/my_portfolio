@@ -10,6 +10,7 @@ import {
 import { DEPTH_ZONES } from '../../data/depthZones';
 import { PROJECTS, ProjectItem } from '../../data/projects';
 import { ZoneSection } from '../layout/ZoneSection';
+import { accentStyle } from '../../utils/accentStyle';
 
 interface MidOceanProjectsProps {
   onOpenProject: (project: ProjectItem) => void;
@@ -111,13 +112,18 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
                     alignRight ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-6 lg:col-start-1'
                   }
                 >
-                  <article className="sub-panel teal-hover-card rounded-2xl p-6 sm:p-7 group">
+                  <article
+                    style={accentStyle(project.accentColor, project.accentRgb)}
+                    data-project={project.slug}
+                    data-accent={project.accentColor}
+                    className="sub-panel accent-card rounded-2xl p-6 sm:p-7 group"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono text-amber-300">
+                      <span className="accent-icon text-xs font-mono text-amber-300">
                         {project.stationCode} · {project.depthLabel}
                       </span>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${badgeToneClass(
+                        className={`accent-badge rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${badgeToneClass(
                           project.statusTone
                         )}`}
                       >
@@ -125,7 +131,7 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-bold text-white group-hover:text-amber-100 transition-colors">
+                    <h3 className="accent-title mt-3 text-2xl font-bold text-white">
                       {project.title}
                     </h3>
                     <div className="mt-1 text-xs font-mono text-stone-400">{project.contextBadge}</div>
@@ -233,20 +239,27 @@ export function MidOceanProjects({ onOpenProject, lowFx }: MidOceanProjectsProps
               <article
                 key={project.id}
                 id={`project-${project.slug}`}
-                className="sub-panel teal-hover-card rounded-xl p-5 flex flex-col justify-between group"
+                style={accentStyle(project.accentColor, project.accentRgb)}
+                data-project={project.slug}
+                data-accent={project.accentColor}
+                className="sub-panel accent-card rounded-xl p-5 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono text-amber-300">{project.stationCode}</span>
+                    <span className="accent-icon text-[11px] font-mono text-amber-300">
+                      {project.stationCode}
+                    </span>
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-mono ${badgeToneClass(
+                      className={`accent-badge rounded-full border px-2 py-0.5 text-[10px] font-mono ${badgeToneClass(
                         project.statusTone
                       )}`}
                     >
                       {project.statusBadge}
                     </span>
                   </div>
-                  <h4 className="mt-2.5 text-lg font-bold text-white">{project.title}</h4>
+                  <h4 className="accent-title mt-2.5 text-lg font-bold text-white">
+                    {project.title}
+                  </h4>
                   <div className="mt-0.5 text-[11px] font-mono text-stone-400">
                     {project.contextBadge}
                   </div>

@@ -17,6 +17,8 @@ export interface TimelineItem {
   evidenceUrl?: string;
   evidenceLabel?: string;
   honestNote?: string;
+  accentColor: string;
+  accentRgb: string;
 }
 
 export interface LearningTrackItem {
@@ -29,6 +31,8 @@ export interface LearningTrackItem {
   credentialId?: string;
   evidenceUrl?: string;
   evidenceLabel?: string;
+  accentColor: string;
+  accentRgb: string;
 }
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
@@ -44,6 +48,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     evidenceUrl: 'https://github.com/Preet-kasana205/KagazSetu',
     evidenceLabel: 'KagazSetu Repo',
     honestNote: 'Hackathon/sprint attendance & build — not Google employment.',
+    accentColor: '#FBBF24',
+    accentRgb: '251, 191, 36',
   },
   {
     id: 'i4c-winter-2026',
@@ -55,6 +61,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     summary:
       'Application shortlisted following college verification in December 2026.',
     honestNote: 'Final selection outcome pending — listed strictly as Shortlisted, not Selected.',
+    accentColor: '#FB7185',
+    accentRgb: '251, 113, 133',
   },
   {
     id: 'code-relay-5',
@@ -67,6 +75,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
       'Submitted Hindi/Hinglish governance grievance agent with human-approval gate on 9 Dec 2026; advancing to finals at IIT Bhubaneswar.',
     evidenceUrl: 'https://github.com/Preet-kasana205/grievance-sahayak',
     evidenceLabel: 'Grievance Sahayak Repo',
+    accentColor: '#FB923C',
+    accentRgb: '251, 146, 60',
   },
   {
     id: 'nasa-space-apps-2026',
@@ -79,6 +89,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
       'Led team building a source-traceable climate trend detective over NASA GLDAS, MODIS Aqua, GPM IMERG, and ORAS5 observations. Earned "Galactic Problem Solver" participation certificate.',
     evidenceUrl: 'https://earthtrend-flax.vercel.app/',
     evidenceLabel: 'Live EarthTrend App',
+    accentColor: '#2DD4BF',
+    accentRgb: '45, 212, 191',
   },
   {
     id: 'build-arena-hackbriven',
@@ -92,6 +104,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     evidenceUrl: 'https://github.com/Preet-kasana205/voiceforge-ai',
     evidenceLabel: 'VoiceForge Repo',
     honestNote: 'Hackathon event attendance & build at Microsoft office.',
+    accentColor: '#F472B6',
+    accentRgb: '244, 114, 182',
   },
   {
     id: 'cryptonic-arena',
@@ -104,6 +118,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
       'Built the WebRecon concurrent Python web reconnaissance tool and authored an incident-response report during a one-month internship.',
     evidenceUrl: 'https://github.com/Preet-kasana205/webrecon',
     evidenceLabel: 'WebRecon Repo',
+    accentColor: '#A78BFA',
+    accentRgb: '167, 139, 250',
   },
   {
     id: 'ibm-1m1b',
@@ -116,6 +132,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
       'Built Delhi Air Guardian, an AI-powered Python/FastAPI AQI monitoring and health advisory backend generating threshold-based alerts for Delhi.',
     evidenceUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
     evidenceLabel: 'Delhi Air Guardian Repo',
+    accentColor: '#4ADE80',
+    accentRgb: '74, 222, 128',
   },
   {
     id: 'bob-identity-trust',
@@ -128,6 +146,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
       'Submitted FastAPI + PostgreSQL behavioural baseline and 0–100 anomaly scoring platform with Streamlit triage dashboard.',
     evidenceUrl: 'https://youtu.be/6vDgRgMQG5o',
     evidenceLabel: 'YouTube Demo',
+    accentColor: '#F59E0B',
+    accentRgb: '245, 158, 11',
   },
   {
     id: 'akgec-cloud-cell',
@@ -138,6 +158,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     roleOrTitle: 'Backend Engineer & Team Lead',
     summary:
       'Led a five-person student engineering team, coordinated backend architecture decisions, enforced Git workflows, and conducted code reviews.',
+    accentColor: '#34D399',
+    accentRgb: '52, 211, 153',
   },
   {
     id: 'iiita-ctf',
@@ -147,6 +169,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: 'IIIT Allahabad CTF',
     roleOrTitle: 'CTF Competitor',
     summary: 'Participated in security capture-the-flag challenges.',
+    accentColor: '#C084FC',
+    accentRgb: '192, 132, 252',
   },
   {
     id: 'cybergeek-ctf',
@@ -156,6 +180,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     organization: 'CyberGeek CTF 2026',
     roleOrTitle: 'Team ByteCrew',
     summary: 'Participated in CyberGeek CTF challenges with Team ByteCrew.',
+    accentColor: '#5EEAD4',
+    accentRgb: '94, 234, 212',
   },
 ];
 
@@ -170,6 +196,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     detail: 'Completed virtual internship applying agentic AI, responsible AI, and sustainability concepts via Delhi Air Guardian.',
     evidenceUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
     evidenceLabel: 'Delhi Air Guardian Repo',
+    accentColor: '#4ADE80',
+    accentRgb: '74, 222, 128',
   },
   {
     id: 'nasa-cert',
@@ -180,6 +208,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     detail: 'Issued for EarthTrend team submission during NASA Space Apps Challenge 2026.',
     evidenceUrl: 'https://earthtrend-flax.vercel.app/',
     evidenceLabel: 'Live EarthTrend App',
+    accentColor: '#2DD4BF',
+    accentRgb: '45, 212, 191',
   },
   {
     id: 'cisco-intro-cyber',
@@ -188,6 +218,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     kind: 'Course Completion',
     dateLabel: 'Mar 20, 2026',
     detail: 'Student-level credential covering online safety, threat vectors, vulnerabilities, and organizational defense basics.',
+    accentColor: '#34D399',
+    accentRgb: '52, 211, 153',
   },
   {
     id: 'cisco-networking-basics',
@@ -196,6 +228,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     kind: 'Course Completion',
     dateLabel: 'Apr 11, 2026',
     detail: 'Student-level credential covering Ethernet, IPv4/IPv6 addressing, routing, protocols, and connectivity troubleshooting.',
+    accentColor: '#5EEAD4',
+    accentRgb: '94, 234, 212',
   },
   {
     id: 'iict-ai-readiness',
@@ -205,6 +239,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     dateLabel: '01 Nov 2026',
     credentialId: 'IICT-22102675335',
     detail: 'Ministry of Information & Broadcasting certified foundational AI readiness program.',
+    accentColor: '#FBBF24',
+    accentRgb: '251, 191, 36',
   },
   {
     id: 'thm-holidays',
@@ -216,6 +252,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     detail: 'Completed 14-day Byte Lotus seasonal security challenge rooms on TryHackMe.',
     evidenceUrl: 'https://tryhackme.com/p/Preet.kasana',
     evidenceLabel: 'TryHackMe Profile',
+    accentColor: '#FB7185',
+    accentRgb: '251, 113, 133',
   },
   {
     id: 'tryhackme-rooms',
@@ -226,6 +264,8 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     detail: 'Practical Linux, network enumeration, web fundamentals, and defensive security labs.',
     evidenceUrl: 'https://tryhackme.com/p/Preet.kasana',
     evidenceLabel: 'View Profile',
+    accentColor: '#F472B6',
+    accentRgb: '244, 114, 182',
   },
   {
     id: 'aws-bootcamp',
@@ -234,5 +274,7 @@ export const LEARNING_TRACKS: LearningTrackItem[] = [
     kind: 'Active Learning Track',
     dateLabel: 'Dec 2026',
     detail: 'Registered student participant attending December 2026 bootcamp sessions.',
+    accentColor: '#FB923C',
+    accentRgb: '251, 146, 60',
   },
 ];

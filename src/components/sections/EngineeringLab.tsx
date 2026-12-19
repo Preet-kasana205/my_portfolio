@@ -13,6 +13,7 @@ import {
 import { useGitHubRepos } from '../../hooks/useGitHubRepos';
 import { useLeetCodeStats } from '../../hooks/useLeetCodeStats';
 import { GITHUB_USERNAME, TRYHACKME_PROFILE } from '../../data/engineeringLab';
+import { accentStyle, getLanguageAccent } from '../../utils/accentStyle';
 
 export function EngineeringLab() {
   const { repos, loading, source, snapshotDate } = useGitHubRepos();
@@ -45,7 +46,8 @@ export function EngineeringLab() {
   return (
     <section
       aria-labelledby="engineering-lab-heading"
-      className="relative z-10 py-14 px-4 sm:px-6 lg:px-8"
+      style={accentStyle('#C084FC', '192, 132, 252')}
+      className="accent-section relative z-10 py-14 px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
@@ -58,6 +60,7 @@ export function EngineeringLab() {
           >
             Engineering Lab
           </h2>
+          <div className="accent-section-line mt-3 h-px w-48" />
           <p className="mt-3 text-stone-200/90 leading-relaxed">
             Real repository metadata fetched from GitHub (with a verified dated fallback) alongside a verified LeetCode problem-solving snapshot. Zero fabricated contribution charts.
           </p>
@@ -141,22 +144,26 @@ export function EngineeringLab() {
 
             {/* Repo List */}
             <div className="mt-4 max-h-[430px] overflow-y-auto pr-1 space-y-2.5">
-              {filteredRepos.map((repo) => (
+              {filteredRepos.map((repo) => {
+                const langAccent = getLanguageAccent(repo.language);
+                return (
                 <a
                   key={repo.fullName}
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="teal-hover-card block rounded-xl border border-stone-800 bg-stone-950/80 p-3.5 group"
+                  style={accentStyle(langAccent.color, langAccent.rgb)}
+                  data-accent={langAccent.color}
+                  className="accent-card block rounded-xl border border-stone-800 bg-stone-950/80 p-3.5 group"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-semibold text-stone-100 group-hover:text-amber-200 transition-colors">
+                        <span className="accent-title text-sm font-semibold text-stone-100">
                           {repo.name}
                         </span>
                         {repo.isCollab && (
-                          <span className="rounded px-1.5 py-0.5 text-[10px] font-mono bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">
+                          <span className="accent-badge rounded px-1.5 py-0.5 text-[10px] font-mono bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">
                             Collab · 94 commits
                           </span>
                         )}
@@ -167,7 +174,7 @@ export function EngineeringLab() {
                     </div>
 
                     <ExternalLink
-                      className="w-3.5 h-3.5 text-stone-500 group-hover:text-amber-300 shrink-0 mt-0.5"
+                      className="accent-icon w-3.5 h-3.5 text-stone-500 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                   </div>
@@ -175,7 +182,10 @@ export function EngineeringLab() {
                   <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[11px] font-mono text-stone-400">
                     {repo.language && (
                       <span className="inline-flex items-center gap-1.5 text-emerald-300">
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: langAccent.color }}
+                        />
                         {repo.language}
                       </span>
                     )}
@@ -192,7 +202,8 @@ export function EngineeringLab() {
                     </span>
                   </div>
                 </a>
-              ))}
+                );
+              })}
 
               {filteredRepos.length === 0 && (
                 <div className="rounded-xl border border-stone-800 p-6 text-center text-xs font-mono text-stone-400">
@@ -204,7 +215,11 @@ export function EngineeringLab() {
 
           {/* LeetCode Explorer + TryHackMe Profile */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="sub-panel-solid teal-hover-card rounded-2xl p-5 sm:p-6">
+            <div
+              style={accentStyle('#FBBF24', '251, 191, 36')}
+              data-accent="#FBBF24"
+              className="sub-panel-solid accent-card rounded-2xl p-5 sm:p-6"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-800">
                 <div className="flex items-center gap-2.5">
                   <Code2 className="w-5 h-5 text-amber-300" aria-hidden="true" />
@@ -339,14 +354,16 @@ export function EngineeringLab() {
               href={TRYHACKME_PROFILE.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="sub-panel-solid teal-hover-card rounded-2xl p-5 flex items-start justify-between gap-4 group block"
+              style={accentStyle('#FB7185', '251, 113, 133')}
+              data-accent="#FB7185"
+              className="sub-panel-solid accent-card rounded-2xl p-5 flex items-start justify-between gap-4 group block"
             >
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-teal-300">
+                <div className="accent-icon flex items-center gap-2 text-xs font-mono text-teal-300">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   <span>TRYHACKME · @{TRYHACKME_PROFILE.username}</span>
                 </div>
-                <div className="mt-1.5 text-lg font-bold text-white group-hover:text-teal-200 transition-colors">
+                <div className="accent-title mt-1.5 text-lg font-bold text-white">
                   {TRYHACKME_PROFILE.roomsCompleted} Hands-On Rooms Completed
                 </div>
                 <p className="mt-1 text-xs text-stone-400 leading-relaxed">
@@ -354,7 +371,7 @@ export function EngineeringLab() {
                 </p>
               </div>
               <ExternalLink
-                className="w-4 h-4 text-stone-400 group-hover:text-teal-300 shrink-0 mt-1"
+                className="accent-icon w-4 h-4 text-stone-400 shrink-0 mt-1"
                 aria-hidden="true"
               />
             </a>

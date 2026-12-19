@@ -5,6 +5,7 @@ import { PROFILE } from '../../data/profile';
 import { SKILL_CATEGORIES, SKILLS, SkillCategoryId } from '../../data/skills';
 import { PROJECTS } from '../../data/projects';
 import { ZoneSection } from '../layout/ZoneSection';
+import { accentStyle } from '../../utils/accentStyle';
 
 interface ShallowAboutSkillsProps {
   onSelectProject: (slug: string) => void;
@@ -53,8 +54,15 @@ export function ShallowAboutSkills({ onSelectProject }: ShallowAboutSkillsProps)
 
         <div className="lg:col-span-5 space-y-3">
           {PROFILE.focusPillars.map((pillar) => (
-            <div key={pillar.title} className="sub-panel teal-hover-card rounded-xl p-4">
-              <h3 className="text-sm font-display font-semibold text-amber-200">{pillar.title}</h3>
+            <div
+              key={pillar.title}
+              style={accentStyle(pillar.accentColor, pillar.accentRgb)}
+              data-accent={pillar.accentColor}
+              className="sub-panel accent-card rounded-xl p-4"
+            >
+              <h3 className="accent-title text-sm font-display font-semibold text-amber-200">
+                {pillar.title}
+              </h3>
               <p className="mt-1.5 text-sm text-stone-300 leading-relaxed">{pillar.detail}</p>
             </div>
           ))}
@@ -216,19 +224,23 @@ export function ShallowAboutSkills({ onSelectProject }: ShallowAboutSkillsProps)
                       key={project.id}
                       type="button"
                       onClick={() => onSelectProject(project.slug)}
-                      className="teal-hover-card w-full flex items-center justify-between gap-3 rounded-xl border border-amber-300/20 bg-stone-950/75 px-3.5 py-2.5 text-left group"
+                      style={accentStyle(project.accentColor, project.accentRgb)}
+                      data-accent={project.accentColor}
+                      className="accent-card w-full flex items-center justify-between gap-3 rounded-xl border border-amber-300/20 bg-stone-950/75 px-3.5 py-2.5 text-left group"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono text-amber-300">{project.stationCode}</span>
-                          <span className="text-sm font-medium text-stone-100 truncate group-hover:text-amber-200">
+                          <span className="accent-icon text-[10px] font-mono text-amber-300">
+                            {project.stationCode}
+                          </span>
+                          <span className="accent-title text-sm font-medium text-stone-100 truncate">
                             {project.title}
                           </span>
                         </div>
                         <div className="text-[11px] text-stone-400 truncate">{project.contextBadge}</div>
                       </div>
                       <ArrowUpRight
-                        className="w-4 h-4 text-stone-400 group-hover:text-amber-300 shrink-0"
+                        className="accent-icon w-4 h-4 text-stone-400 shrink-0"
                         aria-hidden="true"
                       />
                     </button>

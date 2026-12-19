@@ -23,11 +23,15 @@ export interface ProfileData {
   focusPillars: {
     title: string;
     detail: string;
+    accentColor: string;
+    accentRgb: string;
   }[];
   surfaceTelemetry: {
     label: string;
     value: string;
     href?: string;
+    accentColor: string;
+    accentRgb: string;
   }[];
 }
 
@@ -63,16 +67,22 @@ export const PROFILE: ProfileData = {
       title: 'Backend Engineering',
       detail:
         'FastAPI services, PostgreSQL & SQLAlchemy schemas, Alembic migrations, JWT/RBAC, background workers, and Pytest suites.',
+      accentColor: '#2DD4BF',
+      accentRgb: '45, 212, 191',
     },
     {
       title: 'AI as a System Layer',
       detail:
         'Google ADK and Gemini APIs wired to deterministic tools, PII redaction pipelines, and explicit human-approval gates.',
+      accentColor: '#FB923C',
+      accentRgb: '251, 146, 60',
     },
     {
       title: 'Defensive Security Tooling',
       detail:
         'Active student engineering in behavioural anomaly detection (UEBA), TCP/banner port scanning, and concurrent web reconnaissance.',
+      accentColor: '#34D399',
+      accentRgb: '52, 211, 153',
     },
   ],
   surfaceTelemetry: [
@@ -80,16 +90,22 @@ export const PROFILE: ProfileData = {
       label: 'GitHub',
       value: '22+ public repos',
       href: 'https://github.com/Preet-kasana205',
+      accentColor: '#A78BFA',
+      accentRgb: '167, 139, 250',
     },
     {
       label: 'LeetCode',
       value: '202 solved · Rank 886,371',
       href: 'https://leetcode.com/u/Preet_kasana1/',
+      accentColor: '#FBBF24',
+      accentRgb: '251, 191, 36',
     },
     {
       label: 'Live API',
       value: 'KagazSetu · Cloud Run',
       href: 'https://kagazsetu-api-drdvkk7wba-el.a.run.app/health',
+      accentColor: '#34D399',
+      accentRgb: '52, 211, 153',
     },
   ],
 };

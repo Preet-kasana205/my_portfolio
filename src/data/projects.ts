@@ -17,6 +17,8 @@ export interface ProjectItem {
   contextBadge: string;
   statusBadge: string;
   statusTone: 'live' | 'video' | 'prototype' | 'private';
+  accentColor: string;
+  accentRgb: string;
   repoUrl?: string;
   liveUrl?: string;
   demoVideoUrl?: string;
@@ -42,6 +44,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'Gemini 4 Sprints · Google Gurugram (18 Dec 2026)',
     statusBadge: 'LIVE CLOUD RUN API',
     statusTone: 'live',
+    accentColor: '#FBBF24',
+    accentRgb: '251, 191, 36',
     repoUrl: 'https://github.com/Preet-kasana205/KagazSetu',
     liveUrl: 'https://kagazsetu-api-drdvkk7wba-el.a.run.app/',
     problem:
@@ -126,6 +130,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'Bank of Baroda Identity Trust Challenge 2026',
     statusBadge: 'DEMO VIDEO · LOCAL ONLY',
     statusTone: 'video',
+    accentColor: '#FB7185',
+    accentRgb: '251, 113, 133',
     repoUrl: 'https://github.com/Preet-kasana205/ueba-project',
     demoVideoUrl: 'https://youtu.be/6vDgRgMQG5o',
     problem:
@@ -208,6 +214,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'Team Project · Sole Backend Engineer (94 commits)',
     statusBadge: 'LIVE RENDER DEMO',
     statusTone: 'live',
+    accentColor: '#34D399',
+    accentRgb: '52, 211, 153',
     repoUrl: 'https://github.com/priyansh019/network-scanner',
     liveUrl: 'https://network-scanner-2-umx2.onrender.com',
     problem:
@@ -292,6 +300,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'NASA Space Apps 2026 · Team Lead (THE DECIPHERS)',
     statusBadge: 'LIVE ON VERCEL',
     statusTone: 'live',
+    accentColor: '#2DD4BF',
+    accentRgb: '45, 212, 191',
     repoUrl: 'https://github.com/Preet-kasana205/earthtrend',
     liveUrl: 'https://earthtrend-flax.vercel.app/',
     problem:
@@ -319,6 +329,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'Code Relay 5.0 (AI for Bharat) · Team ByteCrew · Finalist',
     statusBadge: 'FINALIST · IIT BBSR JAN 2027',
     statusTone: 'prototype',
+    accentColor: '#FB923C',
+    accentRgb: '251, 146, 60',
     repoUrl: 'https://github.com/Preet-kasana205/grievance-sahayak',
     problem:
       'Citizens filing civic grievances face language barriers, unclear department routing, and automated forms that submit unverified drafts.',
@@ -344,6 +356,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'Cryptonic Arena Cybersecurity Internship (Jul–Aug 2026)',
     statusBadge: 'OPEN SOURCE TOOL',
     statusTone: 'prototype',
+    accentColor: '#A78BFA',
+    accentRgb: '167, 139, 250',
     repoUrl: 'https://github.com/Preet-kasana205/webrecon',
     problem:
       'Ad-hoc CLI recon chains scatter output across tools without structured risk reasoning or failure isolation.',
@@ -370,6 +384,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'IBM SkillsBuild + 1M1B Virtual Internship (May–Jun 2026)',
     statusBadge: 'PUBLIC REPO',
     statusTone: 'prototype',
+    accentColor: '#4ADE80',
+    accentRgb: '74, 222, 128',
     repoUrl: 'https://github.com/Preet-kasana205/delhi-air-guardian',
     problem:
       'Raw AQI numbers rarely translate into clear, threshold-driven health advisories for vulnerable groups during Delhi pollution spikes.',
@@ -397,6 +413,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'BuildArena Hackathon Prototype',
     statusBadge: 'BUILDARENA HACKATHON',
     statusTone: 'prototype',
+    accentColor: '#F472B6',
+    accentRgb: '244, 114, 182',
     repoUrl: 'https://github.com/Preet-kasana205/voiceforge-ai',
     problem:
       'Prototyping conversational voice agents requires rapid iteration across system prompts, voice personas, and session transcripts.',
@@ -420,6 +438,8 @@ export const PROJECTS: ProjectItem[] = [
     contextBadge: 'College Backend Project',
     statusBadge: 'COLLEGE PROJECT',
     statusTone: 'prototype',
+    accentColor: '#5EEAD4',
+    accentRgb: '94, 234, 212',
     repoUrl: 'https://github.com/Preet-kasana205/hospital-backend',
     problem:
       'Modeling multi-role healthcare entities (patients, doctors, billing, prescriptions) cleanly in a modular REST API.',

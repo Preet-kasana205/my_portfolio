@@ -10,6 +10,7 @@ import {
   calculateUebaRisk,
 } from '../../data/securityLab';
 import { ZoneSection } from '../layout/ZoneSection';
+import { accentStyle } from '../../utils/accentStyle';
 
 const DEEP_ZONE = DEPTH_ZONES[3];
 
@@ -59,10 +60,12 @@ export function DeepSecurityLab() {
               href={TRYHACKME_PROFILE.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="teal-hover-card inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-[#0B0F19]/85 px-3 py-1 text-[11px] font-mono text-teal-200"
+              style={accentStyle('#FB7185', '251, 113, 133')}
+              data-accent="#FB7185"
+              className="accent-card inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-[#0B0F19]/85 px-3 py-1 text-[11px] font-mono text-teal-200"
             >
-              <span>TryHackMe: {TRYHACKME_PROFILE.roomsCompleted} rooms</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              <span className="accent-title">TryHackMe: {TRYHACKME_PROFILE.roomsCompleted} rooms</span>
+              <ExternalLink className="accent-icon w-3 h-3" aria-hidden="true" />
             </a>
           </div>
           <h2 id="deep-heading" className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -161,7 +164,9 @@ export function DeepSecurityLab() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleSignal(sig.id)}
-                    className={`teal-hover-card w-full rounded-xl border p-3.5 text-left ${
+                    style={accentStyle('#FB7185', '251, 113, 133')}
+                    data-accent="#FB7185"
+                    className={`accent-card w-full rounded-xl border p-3.5 text-left ${
                       active
                         ? 'bg-amber-500/12 border-amber-300/50'
                         : 'bg-stone-950/70 border-stone-800'
@@ -311,7 +316,9 @@ export function DeepSecurityLab() {
                   key={stage.step}
                   type="button"
                   onClick={() => setSentinelStageIndex(idx)}
-                  className={`teal-hover-card rounded-xl border p-4 text-left ${
+                  style={accentStyle('#34D399', '52, 211, 153')}
+                  data-accent="#34D399"
+                  className={`accent-card rounded-xl border p-4 text-left ${
                     active
                       ? 'bg-emerald-500/12 border-emerald-400/50 text-white'
                       : 'bg-stone-950/70 border-stone-800 text-stone-300'
@@ -362,7 +369,9 @@ export function DeepSecurityLab() {
                     key={mod.id}
                     type="button"
                     onClick={() => setSelectedReconId(mod.id)}
-                    className={`teal-hover-card rounded-xl border px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${
+                    style={accentStyle('#A78BFA', '167, 139, 250')}
+                    data-accent="#A78BFA"
+                    className={`accent-card rounded-xl border px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${
                       active
                         ? 'bg-orange-500/15 border-orange-400/50 text-white'
                         : 'bg-stone-950/70 border-stone-800 text-stone-300'
